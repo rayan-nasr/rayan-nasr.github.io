@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<!--
+  ===========================================================
+  RAYAN NASR — PERSONAL SITE
+  How to edit:
+    - Search this file for "EDIT" to find every place you need to fill in.
+    - Text between tags is what shows on the page; change it freely.
+    - To add another project or role, copy one whole <article> block and paste it below.
+    - Put photo.jpg and Rayan_Nasr_CV.pdf in the same folder as this file.
+  ===========================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rayan Nasr</title>
+  <meta name="description" content="Rayan Nasr — Electrical & Computer Engineering student at the American University of Beirut.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231e3a5f'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>RN</text></svg>">
+
+  <style>
+    /* ---------- Colors & basics (change --accent to recolor the whole site) ---------- */
+    :root {
+      --accent: #1e3a5f;
+      --accent-light: #e8eef6;
+      --text: #1a1d21;
+      --muted: #5b6470;
+      --line: #e3e6ea;
+      --bg: #ffffff;
+      --bg-alt: #f7f8fa;
+      --radius: 12px;
+      --max: 960px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text); background: var(--bg);
+      line-height: 1.6; font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Navigation ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .logo:hover { text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 88px 0 72px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 0.85rem;
+      color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: 3rem; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 560px; margin-bottom: 28px; }
+    .photo {
+      width: 210px; height: 210px; border-radius: 50%;
+      object-fit: cover; border: 4px solid var(--accent-light);
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 10px 20px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; border: 1.5px solid var(--accent);
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #142a46; }
+    .btn-ghost { color: var(--accent); }
+    .btn-ghost:hover { background: var(--accent-light); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 72px 0; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .section-intro { color: var(--muted); margin-bottom: 36px; max-width: 620px; }
+    h3 { font-size: 1.1rem; letter-spacing: -0.01em; }
+
+    /* Quick facts */
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 36px; }
+    .fact { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .fact .label {
+      font-family: "JetBrains Mono", monospace; font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px;
+    }
+    .skills { display: flex; flex-direction: column; gap: 12px; }
+    .skill-row { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+    .skill-row strong { width: 150px; flex-shrink: 0; font-size: 0.95rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--accent-light); color: var(--accent);
+      font-size: 0.85rem; font-weight: 500; padding: 3px 12px; border-radius: 999px;
+    }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover { box-shadow: 0 8px 24px rgba(20,30,50,0.08); transform: translateY(-2px); }
+    .card img, .card .img-placeholder { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .img-placeholder {
+      background: repeating-linear-gradient(45deg, var(--accent-light), var(--accent-light) 12px, #dde5ef 12px, #dde5ef 24px);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 0.85rem;
+    }
+    .card-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .card p { font-size: 0.95rem; }
+    .card .links { margin-top: auto; padding-top: 6px; display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; }
+
+    /* Experience */
+    .group { margin-bottom: 44px; }
+    .group:last-child { margin-bottom: 0; }
+    .group-title {
+      font-family: "JetBrains Mono", monospace; font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent); margin-bottom: 18px;
+    }
+    .role { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .role .when { color: var(--muted); font-size: 0.9rem; padding-top: 2px; }
+    .role .org { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; }
+    .role ul { padding-left: 18px; font-size: 0.95rem; }
+    .role li { margin-bottom: 4px; }
+    .courses { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Resume & contact */
+    .resume-box {
+      background: var(--accent); color: #fff; border-radius: var(--radius);
+      padding: 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .resume-box h2 { color: #fff; }
+    .resume-box p { color: #c9d6e6; }
+    .resume-box .btn { background: #fff; color: var(--accent); border-color: #fff; }
+    .resume-box .btn:hover { background: var(--accent-light); }
+    .contact-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .contact-item { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .contact-item .label { font-size: 0.8rem; color: var(--muted); margin-bottom: 2px; }
+    .contact-item a { font-weight: 600; word-break: break-all; }
+
+    footer { padding: 32px 0; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); margin-top: 72px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Phones ---------- */
+    @media (max-width: 760px) {
+      nav ul { gap: 16px; }
+      nav ul a { font-size: 0.85rem; }
+      .logo { display: none; }
+      .hero { padding: 48px 0; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .photo { width: 140px; height: 140px; font-size: 2.6rem; order: -1; }
+      h1 { font-size: 2.3rem; }
+      .facts, .projects, .contact-list { grid-template-columns: 1fr; }
+      .role { grid-template-columns: 1fr; gap: 4px; }
+      .skill-row strong { width: auto; }
+      section { padding: 56px 0; }
+      .resume-box { padding: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======================= NAVIGATION ======================= -->
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="logo">Rayan Nasr</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ======================= HERO ======================= -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Electrical &amp; Computer Engineering · AUB</p>
+        <h1>Hi, I'm Rayan Nasr.</h1>
+        <!-- EDIT: 1–2 sentences. What you study, what you're into, what you're working toward. -->
+        <p class="lead">
+          I'm a second-year ECE student at the American University of Beirut, interested in
+          [EDIT: the area you're exploring, e.g. digital systems and embedded hardware].
+          I like figuring out how hardware and code fit together.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn btn-ghost" href="Rayan_Nasr_CV.pdf" target="_blank">Download CV</a>
+        </div>
+      </div>
+      <!-- Put a square-ish headshot named photo.jpg next to this file. Until then, your initials show. -->
+      <img class="photo" src="photo.jpg" alt="Photo of Rayan Nasr"
+           onerror="this.outerHTML='<div class=&quot;photo&quot;>RN</div>'">
+    </div>
+  </header>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section class="alt" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p class="section-intro">
+        <!-- EDIT: 2–3 sentences about you. Keep it specific. -->
+        [EDIT: A short paragraph about what drives you, e.g. what got you into engineering, what you're currently learning (C++, digital design), and what kind of work you want to do next.]
+      </p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="label">Studying</div>
+          <!-- EDIT: expected graduation year -->
+          B.E. in Electrical &amp; Computer Engineering, American University of Beirut. Expected [EDIT: 20XX].
+        </div>
+        <div class="fact">
+          <div class="label">Involved in</div>
+          IEEE AUB Student Branch, GDG on Campus AUB, EECE 230 coding coach, LHEE youth board.
+        </div>
+        <div class="fact">
+          <div class="label">Looking for</div>
+          <!-- EDIT -->
+          [EDIT: e.g. a summer internship in embedded systems, or undergraduate research.]
+        </div>
+      </div>
+
+      <!-- EDIT: only list skills you can talk about in an interview. Add/remove <span class="tag"> items. -->
+      <div class="skills">
+        <div class="skill-row">
+          <strong>Programming</strong>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <strong>Hardware &amp; tools</strong>
+          <div class="tags">
+            <span class="tag">[EDIT: Oscilloscope]</span><span class="tag">[EDIT: Breadboarding]</span><span class="tag">[EDIT: MATLAB]</span><span class="tag">Git</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <strong>Languages</strong>
+          <div class="tags">
+            <span class="tag">Arabic</span><span class="tag">English</span><span class="tag">[EDIT: French?]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROJECTS ======================= -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="section-intro">
+        Things I've built, in class and on my own. Code is on
+        <a href="https://github.com/rayan-nasr" target="_blank">GitHub</a>.
+      </p>
+
+      <div class="projects">
+
+        <!-- ===== PROJECT CARD — copy this whole <article> block for each project ===== -->
+        <article class="card">
+          <!-- EDIT: replace the placeholder div with: <img src="project1.jpg" alt="Short description"> -->
+          <div class="img-placeholder">project image</div>
+          <div class="card-body">
+            <h3>[EDIT: Project name]</h3>
+            <div class="meta">[EDIT: Personal project / Course project, EECE ___] · [EDIT: Month Year]</div>
+            <p>[EDIT: One sentence on what it does. One sentence on what you did and what you learned, with a number if you have one.]</p>
+            <div class="tags"><span class="tag">[EDIT: C++]</span><span class="tag">[EDIT: tool]</span></div>
+            <div class="links">
+              <a href="https://github.com/rayan-nasr" target="_blank">Code →</a>
+              <!-- <a href="LINK" target="_blank">Demo →</a> -->
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img-placeholder">project image</div>
+          <div class="card-body">
+            <h3>[EDIT: Project name]</h3>
+            <div class="meta">[EDIT: Course project, EECE 320] · [EDIT: Month Year]</div>
+            <p>[EDIT: e.g. A digital circuit I designed and simulated. Include a screenshot of the schematic or timing diagram above.]</p>
+            <div class="tags"><span class="tag">[EDIT: Logisim / Quartus]</span></div>
+            <div class="links">
+              <a href="https://github.com/rayan-nasr" target="_blank">Code →</a>
+            </div>
+          </div>
+        </article>
+        <!-- ===== END PROJECT CARDS ===== -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EXPERIENCE ======================= -->
+  <section class="alt" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="section-intro">Teaching, leadership and community work. Newest first.</p>
+
+      <!-- Bullet formula: verb + what + result. Copy a whole <div class="role"> block to add a role. -->
+
+      <div class="group">
+        <div class="group-title">Teaching</div>
+
+        <div class="role">
+          <div class="when">[EDIT: Fall 2026] – Present</div>
+          <div>
+            <h3>Coding Coach (Lab TA)</h3>
+            <div class="org">EECE 230: Intro to Programming with Python · AUB</div>
+            <ul>
+              <li>Support [EDIT: number] students in weekly Python labs: debugging, explaining concepts, [EDIT: grading?].</li>
+              <li>[EDIT: one specific thing you did]</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="when">[EDIT: 20XX] – [EDIT: 20XX]</div>
+          <div>
+            <h3>SAT Tutor</h3>
+            <div class="org">Private tutoring</div>
+            <ul>
+              <li>Tutored a student across all SAT sections.</li>
+              <!-- <li>EDIT: result, e.g. score improvement</li> -->
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Leadership</div>
+
+        <div class="role">
+          <div class="when">[EDIT: Sep 2026] – Present</div>
+          <div>
+            <h3>Subcabinet Events Officer</h3>
+            <div class="org">IEEE AUB Student Branch</div>
+            <ul>
+              <li>[EDIT: e.g. Plan and run technical workshops and talks for engineering students.]</li>
+              <li>[EDIT: a number: events run, attendees, speakers contacted]</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="when">[EDIT: Oct 2026] – Present</div>
+          <div>
+            <h3>Sponsorship Officer</h3>
+            <div class="org">GDG on Campus AUB (Google Developer Groups)</div>
+            <ul>
+              <li>[EDIT: e.g. Reach out to companies for event sponsorships and partnerships.]</li>
+              <li>[EDIT: a number: companies contacted, sponsors secured]</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="when">2025 – 2026</div>
+          <div>
+            <h3>Agent</h3>
+            <div class="org">IEEE AUB Student Branch</div>
+            <ul>
+              <li>Helped organize and run [EDIT: 3] events during a year shortened by the war.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Community</div>
+
+        <div class="role">
+          <div class="when">[EDIT: 20XX] – Present</div>
+          <div>
+            <h3>Youth Board Member</h3>
+            <div class="org">Lebanese House Establishment for the Environment (LHEE)</div>
+            <ul>
+              <li>[EDIT: what the board does and your part in it]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Relevant coursework</div>
+        <div class="courses">
+          <span class="tag">Electric Circuits</span>
+          <span class="tag">Intro to Programming (Python)</span>
+          <span class="tag">Electronics</span>
+          <span class="tag">Digital Systems Design</span>
+          <span class="tag">Data Structures &amp; Algorithms (C++)</span>
+          <span class="tag">Electric Machines &amp; Power</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= RESUME & CONTACT ======================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="resume-box">
+        <div>
+          <h2>Resume</h2>
+          <!-- EDIT: update this date whenever you replace the PDF -->
+          <p>Last updated [EDIT: Month Year].</p>
+        </div>
+        <a class="btn" href="Rayan_Nasr_CV.pdf" target="_blank">Download CV (PDF)</a>
+      </div>
+
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="label">Email</div>
+          <a href="mailto:rayan.k.nasr@gmail.com">rayan.k.nasr@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="label">LinkedIn</div>
+          <a href="https://www.linkedin.com/in/rayan-k-nasr" target="_blank">in/rayan-k-nasr</a>
+        </div>
+        <div class="contact-item">
+          <div class="label">GitHub</div>
+          <a href="https://github.com/rayan-nasr" target="_blank">github.com/rayan-nasr</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Rayan Nasr</span>
+      <span>Beirut, Lebanon</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
