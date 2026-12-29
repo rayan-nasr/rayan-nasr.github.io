@@ -11,6 +11,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rayan Nasr</title>
   <meta name="description" content="Rayan Nasr — Electrical & Computer Engineering student at the American University of Beirut, interested in digital design and embedded systems.">
@@ -187,6 +188,30 @@
       .skill-row strong { width: auto; }
       section { padding: 56px 0; }
       .resume-box { padding: 28px; }
+    }
+
+    /* ---------- Dark mode: follows the visitor's device or browser setting ---------- */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent: #8fbdf2;        /* links, labels, outlines */
+        --accent-light: #1b2c42;  /* tags, diagram background */
+        --text: #e7ebf0;
+        --muted: #a3aebc;
+        --line: #2a3441;
+        --bg: #10161e;
+        --bg-alt: #151d27;
+        --fill: #2a5a91;          /* solid buttons and boxes with white text */
+      }
+      nav { background: rgba(16, 22, 30, 0.9); }
+      .photo, .btn-primary { background: var(--fill); }
+      .btn-primary { border-color: var(--fill); }
+      .btn-primary:hover { background: #356cab; }
+      .resume-box { background: #1d3f68; }
+      .resume-box .btn { background: #fff; color: #1e3a5f; }
+      .resume-box .btn:hover { background: #dfe9f5; }
+      .card:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+      .diagram rect { fill: #10161e; }
+      .diagram .solid { fill: var(--fill); }
     }
   </style>
 </head>
